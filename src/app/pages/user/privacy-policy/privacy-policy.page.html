@@ -1,0 +1,14 @@
+<ion-header>
+  <div class="mainHeader">
+    <div class="left">
+      <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+      <p class="mainTitle_text PPNeueMontreal">{{'Privacy Policy' | translate}}</p>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+    <div class="loremIpsum_text Raleway" [innerHTML]="privacyData"></div>
+  </div>
+</ion-content>

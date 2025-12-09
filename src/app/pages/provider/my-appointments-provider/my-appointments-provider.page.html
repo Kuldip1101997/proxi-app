@@ -1,0 +1,34 @@
+<ion-header>
+  <div class="mainHeader">
+    <div class="left">
+      <p class="mainTitle_text">Appointments</p>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;" *ngIf="appointmentByProviderData.length >0">
+    <div class="mainCard">
+      <div class="appointmentsCard" *ngFor="let item of appointmentByProviderData">
+        <div class="appointmentsCard_div">
+          <div class="travisTanner_div">
+            <img class="appointmentsUser_img" [src]="item?.user?.profile" />
+            <div>
+              <p class="travisTanner_text">{{item?.name}}</p>
+              <p class="businessMeeting_text">{{item?.purpose_of_visit}}</p>
+            </div>
+          </div>
+          <ion-button class="seeDetails_btn" (click)="myAppointmentsDetailsProvider(item?._id)">See Details</ion-button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="noValidation_div" *ngIf="appointmentByProviderData.length === 0">
+    <p class="noValidation_text">No Appointments</p>
+  </div>
+
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

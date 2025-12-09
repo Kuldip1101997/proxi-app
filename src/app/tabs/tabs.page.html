@@ -1,0 +1,110 @@
+<ion-tabs (ionTabsWillChange)="selected($event)" *ngIf="userDetail?.role==='user'">
+
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="home">
+      <div class="tabsSelected center" *ngIf="currentTabs==='home'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-1selected.svg"></ion-icon>
+        <p class="tabsSelected_name ABeeZee">Home</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='home'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-1.svg"></ion-icon>
+        <p class="tabsSelected_name1 ABeeZee">Home</p>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="my-appointments">
+      <div class="tabsSelected center" *ngIf="currentTabs==='my-appointments'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-2selected.svg"></ion-icon>
+        <p class="tabsSelected_name ABeeZee">Appointments</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='my-appointments'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-2.svg"></ion-icon>
+        <p class="tabsSelected_name1 ABeeZee">Appointments</p>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="history">
+      <div class="tabsSelected center" *ngIf="currentTabs==='history'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-3selected.svg"></ion-icon>
+        <p class="tabsSelected_name ABeeZee">History</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='history'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-3.svg"></ion-icon>
+        <p class="tabsSelected_name1 ABeeZee">History</p>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="settings">
+      <div class="tabsSelected center" *ngIf="currentTabs==='settings'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-4selected.svg"></ion-icon>
+        <p class="tabsSelected_name ABeeZee">Settings</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='settings'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-4.svg"></ion-icon>
+        <p class="tabsSelected_name1 ABeeZee">Settings</p>
+      </div>
+    </ion-tab-button>
+  </ion-tab-bar>
+
+</ion-tabs>
+
+<ion-tabs (ionTabsWillChange)="selected($event)" *ngIf="userDetail?.role==='provider'">
+
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="home-provider">
+      <div class="tabsSelected center" *ngIf="currentTabs==='home-provider'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-1selected.svg"></ion-icon>
+        <p class="tabsSelected_name ABeeZee">Home</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='home-provider'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-1.svg"></ion-icon>
+        <p class="tabsSelected_name1 ABeeZee">Home</p>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="my-appointments-provider">
+      <div class="tabsSelected center" *ngIf="currentTabs==='my-appointments-provider'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-2selected.svg"></ion-icon>
+        <p class="tabsSelected_name ABeeZee">Appointments</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='my-appointments-provider'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-2.svg"></ion-icon>
+        <p class="tabsSelected_name1 ABeeZee">Appointments</p>
+      </div>
+    </ion-tab-button>
+
+    <!-- <ion-tab-button tab="service-provider">
+      <div class="tabsSelected center" *ngIf="currentTabs==='service-provider'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-5selected.svg"></ion-icon>
+        <p class="tabsSelected_name ABeeZee">Service</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='service-provider'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-5.svg"></ion-icon>
+        <p class="tabsSelected_name1 ABeeZee">Service</p>
+      </div>
+    </ion-tab-button> -->
+
+    <ion-tab-button tab="history-provider">
+      <div class="tabsSelected center" *ngIf="currentTabs==='history-provider'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-3selected.svg"></ion-icon>
+        <p class="tabsSelected_name ABeeZee">History</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='history-provider'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-3.svg"></ion-icon>
+        <p class="tabsSelected_name1 ABeeZee">History</p>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="settings-provider">
+      <div class="tabsSelected center" *ngIf="currentTabs==='settings-provider'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-4selected.svg"></ion-icon>
+        <p class="tabsSelected_name ABeeZee">Settings</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='settings-provider'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-4.svg"></ion-icon>
+        <p class="tabsSelected_name1 ABeeZee">Settings</p>
+      </div>
+    </ion-tab-button>
+  </ion-tab-bar>
+
+</ion-tabs>

@@ -1,0 +1,66 @@
+<ion-content class="mainBackground">
+  <div style="padding: 20px;" class="h_100">
+    <div class="main_div">
+      <div class="welcome_div">
+        <p class="welcome_text PPNeueMontreal">{{'Welcome' | translate}}</p>
+        <p class="signUpDetails_text PPNeueMontreal">{{'Please enter your sign up details' | translate}}.</p>
+      </div>
+
+      <form class="w_100" #signUpForm="ngForm">
+        <div class="buttonDiv">
+          <ion-button class="user_btn" [ngClass]="activeButton==='user'?'activeButton':'activeButton1'"
+            (click)="userAndProviderBtn('user')">{{'User' | translate}}</ion-button>
+          <ion-button class="provider_btn" [ngClass]="activeButton==='provider'?'activeButton':'activeButton1'"
+            (click)="userAndProviderBtn('provider')">{{'Provider' | translate}}</ion-button>
+        </div>
+
+        <ion-input class="name PPNeueMontreal" type="text" [label]="'Name' | translate" label-placement="floating"
+          fill="outline" [placeholder]="'Enter Name' | translate" name="fullName" [(ngModel)]="signUpModel.fullName"
+          #fullName="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && fullName?.errors?.['required']">
+          {{'Name is required' | translate}}.</p>
+
+        <ion-input class="password PPNeueMontreal" type="email" [label]="'Email' | translate" label-placement="floating"
+          fill="outline" [placeholder]="'Enter email' | translate" name="email"
+          pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" [(ngModel)]="signUpModel.email" #email="ngModel"
+          required></ion-input>
+        <p class="validField" *ngIf="submitted && email?.errors?.['required']">{{'Email is required' | translate}}.</p>
+
+        <p class="validField" *ngIf="submitted && email?.errors?.['pattern']">{{'Invalid your email' | translate}}</p>
+
+        <ion-input class="password PPNeueMontreal" type="number" [label]="'Mobile Number' | translate"
+          label-placement="floating" fill="outline" [placeholder]="'Enter Mobile Number' | translate" name="phoneNumber"
+          [(ngModel)]="signUpModel.phoneNumber" #phoneNumber="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && phoneNumber?.errors?.['required']">
+          {{'Mobile Number is required' | translate}}.</p>
+
+        <ion-input class="password PPNeueMontreal" type="password" [label]="'Password' | translate"
+          label-placement="floating" fill="outline" placeholder="**************" name="password"
+          [(ngModel)]="signUpModel.password" #password="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && password?.errors?.['required']">
+          {{'Password is required' | translate}}.</p>
+
+        <div *ngIf="otpShow">
+          <ion-input class="password PPNeueMontreal" type="number" [label]="'OTP' | translate"
+            label-placement="floating" fill="outline" placeholder="*****" name="otp" [(ngModel)]="signUpModel.otp"
+            #otp="ngModel" [required]="otpShow"></ion-input>
+          <p class="validField" *ngIf="submitted && otp?.errors?.['required']">
+            {{'OTP is required' | translate}}.
+          </p>
+        </div>
+
+        <p class="signUp_text">{{'By clicking Sign up, you agree with our' | translate}} <span class="f_700"
+            (click)="termsAndConditionsPage()">{{'Terms and Conditions' | translate}} </span>{{'and' | translate}} <span
+            class="f_700" (click)="privacyPolicyPage()">{{'Privacy Policy' | translate}}</span></p>
+
+        <ion-button class="signIn_btn PPNeueMontreal" (click)="validationForm(signUpForm)">
+          {{'Next' | translate}}</ion-button>
+
+        <p class="account_text PPNeueMontreal">{{'Already have any account' | translate}}? <span class="f_700"
+            (click)="signInPage()">{{'Sign in' | translate}}</span></p>
+
+        <!-- <p class="forgetPassword">Forget Password ?</p> -->
+      </form>
+    </div>
+  </div>
+</ion-content>

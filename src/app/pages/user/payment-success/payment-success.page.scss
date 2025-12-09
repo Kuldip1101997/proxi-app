@@ -1,0 +1,98 @@
+.mainBackground {
+    --background: linear-gradient(180.1deg, #FFB99B 0.09%, #FFFFFF 15.14%);
+    height: 100%;
+    width: 100%;
+}
+
+.checkemeark_img {
+    width: 60px;
+    height: 60px;
+}
+
+.congratulations_text {
+    font-weight: 600;
+    font-size: 20px;
+    text-align: center;
+    color: black;
+    margin: 0px;
+}
+
+.booked_text {
+    font-weight: 500;
+    font-size: 10px;
+    color: black;
+    margin: 2px 0px 0px 0px;
+}
+
+.ticket_text {
+    font-weight: 500;
+    font-size: 14px;
+    color: #F05023;
+    margin: 10px 0px 10px 0px;
+}
+
+.card {
+    background: url(../../../../assets/images/image-3.png) !important;
+    width: 100%;
+    height: 517px;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+    position: relative;
+    padding: 20px;
+}
+
+.user_image {
+    width: 91px;
+    height: 91px;
+    border-radius: 100%;
+}
+
+.borderDashed {
+    border: 1px dashed #F05023;
+    width: 87%;
+    margin: 0px;
+    position: absolute;
+    top: 152px;
+}
+
+.mainSuccess_div {
+    position: absolute;
+    top: 185px;
+}
+
+.name_text {
+    font-weight: 500;
+    font-size: 15px;
+    color: #828282;
+    margin: 0px;
+}
+
+.surendhar_text {
+    font-weight: 600;
+    font-size: 16px;
+    color: black;
+    margin: 0px;
+}
+
+.mobile_div {
+    padding: 0px 5px 0px 0px;
+    margin-top: 10px;
+}
+
+.gender_div {
+    padding: 0px 0px 0px 5px;
+    margin-top: 10px;
+}
+
+.goToHome_btn {
+    --background: #F05023;
+    width: 100%;
+    height: 50px;
+    --border-radius: 10px;
+    --box-shadow: 0px 5px 20px 10px #2048BD33;
+    font-weight: 400;
+    font-size: 16px;
+    color: white;
+    margin: 20px 0px 0px 0px;
+    text-transform: capitalize;
+}

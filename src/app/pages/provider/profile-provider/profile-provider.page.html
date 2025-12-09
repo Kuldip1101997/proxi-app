@@ -1,0 +1,80 @@
+<ion-header>
+  <div class="mainHeader">
+    <div class="left">
+      <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+      <p class="mainTitle_text PPNeueMontreal">Profile</p>
+    </div>
+    <div class="editIcon_div1" *ngIf="!isEdit" (click)="isEdit= true">
+      <img class="editImg1" src="../../../../assets/images/editImg.png" />
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+    <div class="center" style="position: relative;">
+      <div class="profileImg_div">
+        <ion-avatar class="profileImg">
+          <img class="profileImg" [src]="imagesSource.base64Data" />
+        </ion-avatar>
+        <div class="editIcon_div" *ngIf="isEdit" (click)="takePicture()">
+          <img class="editImg" src="../../../../assets/images/editImg.png" />
+        </div>
+      </div>
+    </div>
+
+    <form class="w_100" #profileForm="ngForm">
+      <div class="w_100">
+        <ion-input [readonly]="!isEdit" class="username_input Raleway" type="text" placeholder="Name" name="name"
+          [(ngModel)]="profileModel.name" #name="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && name?.errors?.['required']">Name is required.</p>
+      </div>
+
+      <div class="w_100">
+        <ion-input [readonly]="!isEdit" class="email_input Raleway" type="email" placeholder="Email" name="email"
+          pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" [(ngModel)]="profileModel.email" #email="ngModel"
+          required></ion-input>
+        <p class="validField" *ngIf="submitted && email?.errors?.['required']">Email is required.</p>
+        <p class="validField" *ngIf="submitted && email?.errors?.['pattern']">Invalid your email</p>
+      </div>
+
+      <div class="w_100">
+        <ion-input [readonly]="!isEdit" class="email_input Raleway" type="Number" placeholder="Phone Number"
+          name="phoneNumber" [(ngModel)]="profileModel.phoneNumber" #phoneNumber="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && phoneNumber?.errors?.['required']">Phone Number is required.</p>
+      </div>
+
+      <div class="w_100">
+        <textarea [readonly]="!isEdit" class="textarea Raleway" placeholder="About us" rows="4" name="about_us"
+          [(ngModel)]="profileModel.about_us" #about_us="ngModel" required></textarea>
+        <p class="validField" *ngIf="submitted && about_us?.errors?.['required']">
+          About us is required.
+        </p>
+      </div>
+
+      <div class="ownername_div">
+        <p class="uploadedDocument_text">Uploaded Document</p>
+        <ion-grid class="pad_0">
+          <ion-row>
+            <ion-col size="6" class="center openImg_div" *ngFor="let item of profileModel.document">
+              <ion-icon name="close-circle" class="closeCircle_icon" (click)="removeImage(item)"
+                *ngIf="isEdit"></ion-icon>
+              <img class="profile_img1" [src]="item?.base64Data || item?.imageUrl" />
+            </ion-col>
+            <ion-col size="6" class="openImg_div1" *ngIf="isEdit">
+              <div class="center flex_col">
+                <div class="editIcon_div2" (click)="takeMultiPicture()">
+                  <ion-icon class="editIcon" name="add-outline"></ion-icon>
+                </div>
+                <p class="uploadImage_text">Upload Image</p>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+      <ion-button class="signIn_btn NunitoSans" *ngIf="isEdit" (click)="updateProfile(profileForm)">Save
+        Changes</ion-button>
+    </form>
+  </div>
+</ion-content>

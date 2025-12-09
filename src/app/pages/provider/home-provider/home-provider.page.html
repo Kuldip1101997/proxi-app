@@ -1,0 +1,128 @@
+<ion-header>
+  <div class="mainHeader">
+    <div class="mainUser_div">
+      <img class="user_img" *ngIf="userDetail?.profile" [src]="userDetail?.profile" />
+      <img class="user_img" *ngIf="!userDetail?.profile" src="../../../../assets/images/image-4.png" />
+      <div>
+        <p class="helloMike_text">Hello {{userDetail?.name}}</p>
+        <p class="haveGoodDay_text">Have a good day!</p>
+      </div>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+    <div class="mainDoctor_input">
+      <img class="mapImg" src="../../../../assets/images/map.png" />
+      <input class="doctor_input SFProText" type="search" placeholder="Doctor" />
+    </div>
+
+    <div class="w_100">
+      <div class="nextAppointments_div">
+        <p class="nextAppointments_text">Next Appointments</p>
+        <p class="seeAll_text" (click)="myAppointmentsProvider()" *ngIf="appointmentByProviderData.length >0">See all
+        </p>
+      </div>
+      <div class="mainCard" *ngIf="appointmentByProviderData.length >0">
+        <div class="w_100" *ngFor="let item of appointmentByProviderData">
+          <div class="nextAppointments_card">
+            <div class="nextAppointmentscard_div">
+              <img class="user_img1" [src]="item?.user?.profile" />
+              <div>
+                <p class="rachel_text">{{item?.name}}</p>
+                <p class="time_text">{{item?.time}}</p>
+              </div>
+            </div>
+            <p class="appointment_text">{{item?.purpose_of_visit}}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="noValidation_div" *ngIf="appointmentByProviderData.length === 0">
+        <p class="noValidation_text">No Appointments</p>
+      </div>
+    </div>
+
+    <div class="w_100">
+      <div class="nextAppointments_div">
+        <p class="nextAppointments_text">Visitors Status</p>
+        <p class="seeAll_text" (click)="changeStatusOpen=true">Change Status</p>
+      </div>
+
+      <div class="visitorsStatus_card">
+        <div class="scheduled_div">
+          <p class="number_text">{{visitorsStatusData?.totalAppoint}}</p>
+          <p class="scheduled_text">Scheduled</p>
+        </div>
+
+        <div class="border_div"></div>
+
+        <div class="scheduled_div">
+          <p class="number_text">{{visitorsStatusData?.completedAppoint}}</p>
+          <p class="scheduled_text">Completed</p>
+        </div>
+
+        <div class="border_div"></div>
+
+        <div class="scheduled_div">
+          <p class="number_text">{{visitorsStatusData?.pendingAppoint}}</p>
+          <p class="scheduled_text">Remaining</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="w_100">
+      <div class="nextAppointments_div">
+        <p class="nextAppointments_text">Appointments</p>
+        <p class="seeAll_text" (click)="myAppointmentsProvider()" *ngIf="appointmentByProviderData.length >0">See all
+        </p>
+      </div>
+
+      <div class="appointments_card" *ngIf="appointmentByProviderData.length >0">
+        <div class="appointmentsCard_div" *ngFor="let item of appointmentByProviderData">
+          <div class="travisTanner_div">
+            <img class="appointmentsUser_img" [src]="item?.user?.profile" />
+            <div>
+              <p class="travisTanner_text">{{item?.name}}</p>
+              <p class="businessMeeting_text">{{item?.purpose_of_visit}}</p>
+            </div>
+          </div>
+          <ion-button class="seeDetails_btn" (click)="myAppointmentsDetailsProvider(item?._id)">See Details</ion-button>
+        </div>
+      </div>
+
+      <div class="noValidation_div1" *ngIf="appointmentByProviderData.length === 0">
+        <p class="noValidation_text1">No Appointments</p>
+      </div>
+    </div>
+
+  </div>
+
+  <ion-modal [isOpen]="changeStatusOpen" (didDismiss)="changeStatusOpen=false" cssClass="calendar1">
+    <ng-template>
+      <ion-content class="ion-padding content" style="--background: white !important;">
+        <div class="h_100 w_100 center">
+          <div class="mainIonContent_div1">
+            <div class="visitingStatus_div">
+              <p class="visitingStatus_text">Do you want to change Visiting status ?</p>
+              <ion-icon class="close_icon" name="close-circle-outline" (click)="changeStatusOpen=false"></ion-icon>
+            </div>
+
+            <div class="w_100">
+              <div class="selectCountry_div">
+                <ion-select class="selectCountry" name="isAvailable" [(ngModel)]="isAvailable">
+                  <ion-select-option class="w_100" value="">Selected Status</ion-select-option>
+                  <ion-select-option class="w_100" value="true">Available</ion-select-option>
+                  <ion-select-option class="w_100" value="false">InAvailable</ion-select-option>
+                </ion-select>
+              </div>
+            </div>
+
+            <ion-button class="next_btn" (click)="updateProfile()">Change Status</ion-button>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>
